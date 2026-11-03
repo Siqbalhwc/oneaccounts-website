@@ -8,7 +8,7 @@ export const SITE = {
   whatsapp: "https://wa.me/923716853677",
   whatsappDisplay: "+92 371 6853677",
   propertyDemo: "https://wa.me/923716853677?text=Hello%20OneAccounts%2C%20I%20would%20like%20a%20demo%20of%20Property%20Management.", // demo request on WhatsApp (Property has no free trial)
-  email: "support@oneaccountsbysiqbal.com",
+  email: "shahid@oneaccountsbysiqbal.com",
   street: "Noon Avenue, Muslim Town",
   city: "Lahore",
   country: "Pakistan",
