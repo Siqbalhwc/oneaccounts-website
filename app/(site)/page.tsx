@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { meta } from "@/lib/meta"
 import dash from "@/assets/ngo-dashboard.png"
 import { SITE, HOME_FAQ, PRICING_PUBLIC } from "@/lib/content"
 import { JsonLd, softwareLd, faqLd } from "@/lib/seo"
@@ -13,6 +14,8 @@ import { getMedia, youtubeId } from "@/lib/media"
 import { getPosts } from "@/lib/posts"
 
 export const revalidate = 300
+
+export const metadata = meta("OneAccounts by Siqbal | ERP & Accounting Software Pakistan", "Cloud accounting for NGOs, property managers and trading companies in Pakistan. Donor budgets, stock checks, owner ledgers. 10-day free trial.", "/")
 
 // The six questions shown on the page (and in its FAQ data): trial, cost, accountant, import, security, property.
 const FAQ_SHOWN = [0, 2, 3, 5, 9, 8]

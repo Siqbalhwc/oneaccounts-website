@@ -11,7 +11,7 @@ export const orgLd = () => ({
   contactPoint: [{ "@type": "ContactPoint", contactType: "customer support", email: SITE.email, telephone: "+92 371 6853677", areaServed: "PK", availableLanguage: ["English", "Urdu"] }],
   sameAs: [SITE.youtube, SITE.linkedin, SITE.instagram, SITE.facebook],
 })
-export const websiteLd = () => ({ "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: SITE.url, inLanguage: "en" })
+export const websiteLd = () => ({ "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, alternateName: "OneAccounts by Siqbal", url: SITE.url, inLanguage: "en" })
 export const softwareLd = () => ({
   "@context": "https://schema.org", "@type": "SoftwareApplication", name: "OneAccounts",
   applicationCategory: "BusinessApplication", operatingSystem: "Web", url: SITE.url,

@@ -45,7 +45,7 @@ const ALSO = [
   { h: "/solutions/service-business-accounting", t: "Service business accounting", d: "Invoices, bills, receipts and payments" },
   { h: "/solutions/inventory-management-software", t: "Inventory management software", d: "Stock check and average costing" },
   { h: "/property-management", t: "Rental property accounting", d: "Rent, deposits and the owner ledger" },
-  { h: "/solutions/accounting-software-pakistan", t: "Accounting software for Pakistan", d: "Priced in rupees, with withholding tax inside the entry" },
+  { h: "/solutions/accounting-software-pakistan", t: "ERP accounting software in Pakistan", d: "Priced in rupees, with withholding tax inside the entry" },
 ]
 
 export function AlsoBuiltFor() {

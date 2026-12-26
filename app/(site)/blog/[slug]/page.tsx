@@ -6,6 +6,8 @@ import { SITE } from "@/lib/content"
 import { JsonLd, crumbLd, faqLd } from "@/lib/seo"
 import { CtaBand } from "@/components/Sections"
 import RelatedGuides from "@/components/RelatedGuides"
+import ProductBox from "@/components/ProductBox"
+import { productFor } from "@/lib/product"
 import { autoSummary, extractFaqs, extractHeadings, genSeoDescription, genSeoTitle, ogImageUrl, readMinutes, wordCount } from "@/lib/postseo"
 
 export const revalidate = 60
@@ -42,6 +44,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const url = `${SITE.url}/blog/${p.slug}`
   const headings = extractHeadings(p.content_md).filter((h) => h.text !== p.title)
   const faqs = extractFaqs(p.content_md)
+  const product = productFor(p.category, p.title)
   const ld = {
     "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description,
     image: [ogImageUrl({ title: p.title, tag: p.category })], datePublished: p.published_at, dateModified: p.updated_at,
@@ -63,6 +66,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </p>
       </div></header>
       <section style={{ padding: "20px 0 100px" }}><div className="wrap">
+        <ProductBox p={product} slim />
         {headings.length >= 3 && (
           <nav aria-label="In this guide" style={{ maxWidth: 720, margin: "0 auto 28px", borderLeft: "3px solid var(--gold)", paddingLeft: 18 }}>
             <b style={{ color: "var(--navy)", fontSize: 14 }}>In this guide</b>
@@ -72,9 +76,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           </nav>
         )}
         <article className="prose" dangerouslySetInnerHTML={{ __html: renderMd(p.content_md, p.title) }} />
+        <ProductBox p={product} />
       </div></section>
-      <RelatedGuides current={{ slug: p.slug, category: p.category }} />
-      <CtaBand />
+      <RelatedGuides current={{ slug: p.slug, category: p.category, title: p.title }} />
+      <CtaBand property={product.property} />
     </>
   )
 }

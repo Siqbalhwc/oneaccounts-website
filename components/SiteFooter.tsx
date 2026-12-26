@@ -21,6 +21,7 @@ export default function SiteFooter() {
         <div className="foot-col">
           <div className="foot-col-title">Products</div>
           <Link href="/oneaccounts">OneAccounts ERP</Link>
+          <Link href="/solutions/accounting-software-pakistan">ERP accounting software in Pakistan</Link>
           <Link href="/property-management">Property Management</Link>
           <Link href="/pricing">Pricing</Link>
           <Link href="/blog">Guides</Link>
