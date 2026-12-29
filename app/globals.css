@@ -593,3 +593,22 @@
 .pbox-price span,.pbox-buy small{font-size:12.5px;color:var(--ink-soft)}
 .pbox .btn-primary{padding:11px 22px}
 @media (max-width:640px){.pbox{flex-direction:column;align-items:stretch;gap:14px}.pbox-buy{max-width:none}}
+
+/* currency switch and countries */
+.cur-usd{display:none}
+.wrap:has(.pick-usd:checked) .cur-usd{display:inline}
+.wrap:has(.pick-usd:checked) .cur-pkr{display:none}
+.cur-switch{display:flex;width:max-content;max-width:100%;margin:0 auto 24px;padding:4px;gap:4px;border:1px solid var(--hairline);border-radius:100px;background:var(--cream)}
+.sr-cur{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cur-switch input{position:absolute;opacity:0}
+.cur-switch span{display:block;padding:8px 18px;border-radius:100px;font-size:13.5px;cursor:pointer;color:var(--navy)}
+.cur-switch input:checked+span{background:var(--navy);color:#fff}
+.cur-switch input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.ctry{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--navy)}
+.ctry-item{padding:20px 18px;border-bottom:1px solid var(--hairline);border-right:1px solid var(--hairline)}
+.ctry-item:last-child{border-right:0}
+.ctry-item:hover{background:#fff}
+.ctry-item b{font-family:'Sora Variable',sans-serif;font-size:34px;color:var(--navy)}
+.ctry-item h3{font-size:15px;margin:4px 0}
+.ctry-item span{font-size:13px;color:var(--ink-soft)}
+@media(max-width:760px){.ctry{grid-template-columns:repeat(2,1fr)}}

@@ -1,5 +1,6 @@
 import Link from "next/link"
 import type { ReactNode } from "react"
+import { Price, CurrencySwitch } from "@/components/Price"
 import { SITE, PRICING, PRICING_PUBLIC, HOME_FAQ } from "@/lib/content"
 import { IcCheck, IcSite, IcBag, IcHeart, IcBriefcase } from "@/components/icons"
 
@@ -122,11 +123,12 @@ function PriceCards({ showHead }: { showHead: boolean }) {
   return (
     <section className="pricing" id="pricing"><div className="wrap">
       {showHead && <SectionHead title="Simple, transparent pricing" sub="Start with a free trial, no credit card needed. Then pay per user, per month, plus any add-ons you choose." />}
+      <CurrencySwitch id="cur-cards" />
       <div className="pg">
-        <div className="pp"><h3>Service and Trading</h3><div className="big">{rs(PRICING.service)}</div><small>per user, per month</small><div className="plus-note">+ add-ons if any</div>
+        <div className="pp"><h3>Service and Trading</h3><div className="big"><Price pkr={PRICING.service} /></div><small>per user, per month</small><div className="plus-note">+ add-ons if any</div>
           <ul><li>Invoices, bills, receipts, payments</li><li>Journal, ledgers and all core reports</li><li>Trading adds inventory with stock check and average costing</li></ul>
           <TrialBtn /></div>
-        <div className="pp f"><span className="tag">NGO and Construction</span><h3>Projects and budgets</h3><div className="big">{rs(PRICING.ngo)}</div><small>per user, per month</small><div className="plus-note">+ add-ons if any</div>
+        <div className="pp f"><span className="tag">NGO and Construction</span><h3>Projects and budgets</h3><div className="big"><Price pkr={PRICING.ngo} /></div><small>per user, per month</small><div className="plus-note">+ add-ons if any</div>
           <ul><li>Everything in Service and Trading</li><li>Projects, activities and budgets</li><li>Budget validation on every bill and invoice</li><li>Construction: sites and investor capital</li></ul>
           <a className="btn-light" href={`${SITE.app}/login`} target="_blank" rel="noopener">Start Free Trial</a></div>
         <div className="pp"><h3>Property Management</h3><div className="big">{rs(PRICING.property)}</div><small>per month</small><div className="plus-note">+ add-ons if any</div>

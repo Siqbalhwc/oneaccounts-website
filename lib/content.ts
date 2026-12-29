@@ -28,6 +28,17 @@ export const PRICING = {
   property: 5000, // Property Management, per month
 }
 
+// Foreign customers see US dollars = PKR / USD_RATE. Keep the same rate as the ERP (featureCatalog.ts).
+export const USD_RATE = 277
+export const usd = (pkr: number) => "US$" + (pkr / USD_RATE).toFixed(2)
+
+// Countries the ERP signup is open for, with the defaults a new company gets.
+export const COUNTRIES = [
+  { slug: "uae", name: "United Arab Emirates", short: "the UAE", currency: "AED", cn: "UAE dirham", year: "January", zone: "Dubai" },
+  { slug: "saudi-arabia", name: "Saudi Arabia", short: "Saudi Arabia", currency: "SAR", cn: "Saudi riyal", year: "January", zone: "Riyadh" },
+  { slug: "bangladesh", name: "Bangladesh", short: "Bangladesh", currency: "BDT", cn: "Bangladeshi taka", year: "July", zone: "Dhaka" },
+]
+
 export type Solution = {
   slug: string
   name: string
@@ -146,7 +157,7 @@ export const SOLUTIONS: Solution[] = [
       { q: "Can I report to more than one donor?", a: "Yes. Each donor and project has its own budget, and Budget vs Actual can be viewed by activity and location." },
       { q: "Which NGO reports are included?", a: "Budget summary, Budget vs Actual, Overspent projects, Remaining funds and Spending detail, each as PDF and Excel, plus a project profit and loss by account in Excel. The core accounting reports are included as well." },
       { q: "Does OneAccounts do restricted and unrestricted fund accounting?", a: "Not as a separate fund-accounting module. OneAccounts tracks every expense by donor, project, activity and location against an approved budget, which is how most project-funded NGOs are asked to report. If a donor requires fund-by-fund statements, ask us to show your scenario before you decide." },
-      { q: "Can I keep books in a foreign currency?", a: "Books are kept in Pakistani rupees. A grant received in another currency is recorded at the rupee value you book it at." },
+      { q: "Can I keep books in a foreign currency?", a: "Companies in Pakistan keep books in Pakistani rupees. A grant received in another currency is recorded at the rupee value you book it at." },
       { q: "Are payroll and withholding tax included?", a: "They are optional add-on modules, together with Fixed assets. The NGO plan includes projects, donors, budgets, approvals and the core accounting reports." },
       { q: "Is OneAccounts grant management software?", a: "It looks after the money side of a grant: the donor and project, the budget by activity, location and account, a check on every bill, approvals, and reports on what is spent and what is left. If you need a tool for grant applications and proposals, that is a different kind of software." },
       { q: "How do I prepare a donor report?", a: "Choose the donor and the project, then open Budget vs Actual for the budget, actual and variance by activity and location, or Remaining funds and Spending detail. Each can be saved as a PDF or an Excel file. The layout is OneAccounts' own, so if your donor requires a fixed template, take the Excel file and fit it into that template." },
@@ -378,10 +389,10 @@ export const SOLUTIONS: Solution[] = [
         "Service companies: invoices, bills, receipts, payments and every core report",
       ] },
       { h: "Add-on modules", p: ["Switch these on only when you need them. They are priced separately."], list: [
-        "Payroll", "Tax management", "Purchase orders", "Fixed assets", "Material management", "WhatsApp invoices", "Invoice automation (recurring invoices)",
+        "Payroll", "Tax management", "Purchase orders", "Fixed assets", "Material management", "WhatsApp invoices", "Recurring billing and customer portal", "Multi-currency (PKR books)", "Sales team and locations", "Roles and group reports",
       ] },
       { h: "Made for how businesses in Pakistan work", p: [
-        "Books are kept in Pakistani rupees. Withholding tax is calculated at the time of payment, using the tax codes and rates you set up with your tax advisor. OneAccounts records and calculates the tax; it does not file returns for you.",
+        "Companies in Pakistan keep books in Pakistani rupees. Withholding tax is calculated at the time of payment, using the tax codes and rates you set up with your tax advisor. OneAccounts records and calculates the tax; it does not file returns for you.",
         "You can import customers, suppliers and products from a file, and we help you bring over opening balances. Support is on WhatsApp and email.",
       ] },
     ],
@@ -408,6 +419,10 @@ export const MODULES = [
   ["CSV import and export", "Bulk upload and download."],
   ["Email reports", "Reports by email."],
   ["Payment reminders", "Chase overdue payments."],
+  ["Multi-currency", "Foreign customers, suppliers, invoices and bank accounts, for companies with books in PKR."],
+  ["Customer portal", "Customers sign in to see their statements."],
+  ["Sales team and locations", "Sales persons, officer-wise reports and location tags."],
+  ["Roles and group reports", "Your own roles, and combined reports across your companies."],
 ]
 
 export const PM_FEATURES = [
@@ -440,4 +455,5 @@ export const HOME_FAQ = [
   { q: "What is OneAccounts Property Management?", a: "A separate product for landlords, plazas and apartment buildings. It manages buildings, rooms, owners, tenants, leases, rent invoices, security deposits and owner statements, with real double-entry accounting underneath. It runs at properties.oneaccountsbysiqbal.com." },
   { q: "Is my data secure?", a: "Yes. Your data is encrypted in transit and at rest, and each company's records are fully isolated from every other company on OneAccounts." },
   { q: "How do I get help if I'm stuck?", a: "Reach us directly by email or WhatsApp. We usually reply within the day. You will find both in the footer." },
+  { q: "Can I use OneAccounts in the UAE, Saudi Arabia or Bangladesh?", a: "Yes. Choose your country at signup and your company starts with its own currency (AED, SAR or BDT) and time zone. ERP prices for customers outside Pakistan are shown in US dollars." },
 ]

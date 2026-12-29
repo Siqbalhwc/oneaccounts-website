@@ -1,6 +1,7 @@
 import Link from "next/link"
 import type { ReactNode } from "react"
-import { SITE, PRICING } from "@/lib/content"
+import { SITE, PRICING, COUNTRIES } from "@/lib/content"
+import { Price, CurrencySwitch } from "@/components/Price"
 import { fmtDate, type Post } from "@/lib/posts"
 
 const rs = (n: number) => "Rs " + n.toLocaleString("en-PK")
@@ -45,8 +46,25 @@ const ALSO = [
   { h: "/solutions/service-business-accounting", t: "Service business accounting", d: "Invoices, bills, receipts and payments" },
   { h: "/solutions/inventory-management-software", t: "Inventory management software", d: "Stock check and average costing" },
   { h: "/property-management", t: "Rental property accounting", d: "Rent, deposits and the owner ledger" },
-  { h: "/solutions/accounting-software-pakistan", t: "ERP accounting software in Pakistan", d: "Priced in rupees, with withholding tax inside the entry" },
+  { h: "/solutions/accounting-software-pakistan", t: "ERP accounting software in Pakistan", d: "Withholding tax handled inside the entry" },
 ]
+
+export function WhereWeWork() {
+  const rows = [{ slug: "", name: "Pakistan", currency: "PKR", year: "July", zone: "Karachi" }, ...COUNTRIES]
+  return (
+    <section className="hx-sec" id="countries"><div className="wrap">
+      <div className="hx-head"><h2>One ledger, four countries</h2><p>Pick your country at signup. Your books start in your own currency and time zone.</p></div>
+      <div className="ctry">
+        {rows.map((c) => (
+          <Link className="ctry-item" key={c.name} href={c.slug ? `/accounting-software/${c.slug}` : "/solutions/accounting-software-pakistan"}>
+            <b>{c.currency}</b><h3>{c.name}</h3>
+            <span>{c.zone} time, fiscal year from {c.year}</span>
+          </Link>
+        ))}
+      </div>
+    </div></section>
+  )
+}
 
 export function AlsoBuiltFor() {
   return (
@@ -63,13 +81,14 @@ export function AlsoBuiltFor() {
 
 export function HomePricing() {
   const rows = [
-    { n: "Service and Trading", w: "Service companies and traders", p: rs(PRICING.service), u: "per user, per month", d: "Invoices, bills, receipts, payments, ledgers and every core report. Trading adds inventory with a stock check and average costing." },
-    { n: "NGO and Construction", w: "Project-based organisations", p: rs(PRICING.ngo), u: "per user, per month", d: "Everything above, plus projects, activities, budgets and a budget check on every bill. Construction adds sites and investor capital." },
+    { n: "Service and Trading", w: "Service companies and traders", p: <Price pkr={PRICING.service} />, u: "per user, per month", d: "Invoices, bills, receipts, payments, ledgers and every core report. Trading adds inventory with a stock check and average costing." },
+    { n: "NGO and Construction", w: "Project-based organisations", p: <Price pkr={PRICING.ngo} />, u: "per user, per month", d: "Everything above, plus projects, activities, budgets and a budget check on every bill. Construction adds sites and investor capital." },
     { n: "Property Management", w: "Landlords, plazas and apartment buildings", p: rs(PRICING.property), u: "per month", d: "Buildings, rooms, owners, tenants, leases, rent, deposits and the owner ledger, with full accounting reports." },
   ]
   return (
     <section className="hx-price" id="pricing"><div className="wrap">
-      <div className="hx-head"><h2>Pricing in rupees</h2><p>Ten days free, no credit card. Then a flat rate per user per month. Add-ons such as payroll are priced separately.</p></div>
+      <div className="hx-head"><h2>Simple pricing, in rupees or US dollars</h2><p>Ten days free, no credit card. Then a flat rate per user per month. Add-ons such as payroll are priced separately. Property Management is priced in rupees.</p></div>
+      <CurrencySwitch id="cur-home" />
       <div className="hx-plans">
         {rows.map((r) => (
           <div className="hx-prow" key={r.n}>

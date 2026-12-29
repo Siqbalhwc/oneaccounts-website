@@ -4,7 +4,7 @@ import dash from "@/assets/ngo-dashboard.png"
 import { SITE, HOME_FAQ, PRICING_PUBLIC } from "@/lib/content"
 import { JsonLd, softwareLd, faqLd } from "@/lib/seo"
 import { PricingBox, CtaBand } from "@/components/Sections"
-import { SectorBlock, ExampleCard, AlsoBuiltFor, HomePricing, GuidesIndex, HomeFaq } from "@/components/HomeSections"
+import { SectorBlock, ExampleCard, AlsoBuiltFor, HomePricing, GuidesIndex, HomeFaq, WhereWeWork } from "@/components/HomeSections"
 import HomeTrace from "@/components/HomeTrace"
 import DemoGrid from "@/components/DemoGrid"
 import IntroVideo from "@/components/IntroVideo"
@@ -18,7 +18,7 @@ export const revalidate = 300
 export const metadata = meta("OneAccounts by Siqbal | ERP & Accounting Software Pakistan", "Cloud accounting for NGOs, property managers and trading companies in Pakistan. Donor budgets, stock checks, owner ledgers. 10-day free trial.", "/")
 
 // The six questions shown on the page (and in its FAQ data): trial, cost, accountant, import, security, property.
-const FAQ_SHOWN = [0, 2, 3, 5, 9, 8]
+const FAQ_SHOWN = [0, 2, 11, 3, 5, 9, 8]
 
 export default async function Home() {
   const [vids, ngo, anyShots, prop, trade, posts] = await Promise.all([
@@ -36,7 +36,7 @@ export default async function Home() {
       <section className="hx-hero"><div className="wrap hx-split">
         <div className="hx-copy">
           <h1>Accounting software in Pakistan for NGOs, property managers and trading companies</h1>
-          <p className="lead">One cloud ledger where every number opens to the document behind it. Priced in rupees, with withholding tax handled inside the entry.</p>
+          <p className="lead">One cloud ledger where every number opens to the document behind it. Now open to businesses in the UAE, Saudi Arabia and Bangladesh, priced in rupees or US dollars.</p>
           <div className="hx-acts">
             <a className="hx-btn" href={`${SITE.app}/login`} target="_blank" rel="noopener">Start free trial</a>
             {intro
@@ -93,6 +93,7 @@ export default async function Home() {
         </div></section>
       )}
 
+      <WhereWeWork />
       <AlsoBuiltFor />
       {PRICING_PUBLIC ? <HomePricing /> : <PricingBox />}
       <Testimonials />

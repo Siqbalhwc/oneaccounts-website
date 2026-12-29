@@ -24,6 +24,9 @@ export default function SiteFooter() {
           <Link href="/solutions/accounting-software-pakistan">ERP accounting software in Pakistan</Link>
           <Link href="/property-management">Property Management</Link>
           <Link href="/pricing">Pricing</Link>
+          <Link href="/accounting-software/uae">UAE</Link>
+          <Link href="/accounting-software/saudi-arabia">Saudi Arabia</Link>
+          <Link href="/accounting-software/bangladesh">Bangladesh</Link>
           <Link href="/blog">Guides</Link>
           <a href={`${SITE.app}/login`} target="_blank" rel="noopener">ERP login</a>
           <a href={SITE.propertiesLogin} target="_blank" rel="noopener">Property login</a>

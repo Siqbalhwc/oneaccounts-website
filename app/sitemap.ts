@@ -12,7 +12,7 @@ const TRADING_CONSTRUCTION_UPDATED = new Date("2026-10-22")
 // The Property Management page gained its keyword heading, sections, FAQs and price on 24 Oct 2026.
 const PROPERTY_UPDATED = new Date("2026-10-24")
 // The home page changed on 24 Oct 2026 (intro video button, keyword sections).
-const HOME_UPDATED = new Date("2026-12-26")
+const HOME_UPDATED = new Date("2026-12-30")
 // The Inventory solution page gained its sections and FAQs on 27 Oct 2026.
 const INVENTORY_UPDATED = new Date("2026-10-27")
 // About, Privacy and Terms were rewritten on 17 Oct 2026.
@@ -27,7 +27,7 @@ export const revalidate = 3600
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getPosts()
   const newestGuide = posts.reduce<Date | null>((d, p) => { const t = safeDate(p.updated_at, PAGES_UPDATED); return !d || t > d ? t : d }, null)
-  const fixed = ["", "/oneaccounts", "/property-management", "/solutions", "/pricing", "/blog", "/contact", "/about", "/privacy", "/terms"]
+  const fixed = ["/accounting-software/uae", "/accounting-software/saudi-arabia", "/accounting-software/bangladesh", "", "/oneaccounts", "/property-management", "/solutions", "/pricing", "/blog", "/contact", "/about", "/privacy", "/terms"]
   const fixedDate = (p: string) => p === "" ? HOME_UPDATED : p === "/property-management" ? PROPERTY_UPDATED : TRUST_PAGES.includes(p) ? TRUST_PAGES_UPDATED : p === "/blog" && newestGuide && newestGuide > PAGES_UPDATED ? newestGuide : PAGES_UPDATED
   return [
     ...fixed.map((p) => ({ url: SITE.url + p, lastModified: fixedDate(p) })),
