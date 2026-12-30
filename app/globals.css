@@ -612,3 +612,46 @@
 .ctry-item h3{font-size:15px;margin:4px 0}
 .ctry-item span{font-size:13px;color:var(--ink-soft)}
 @media(max-width:760px){.ctry{grid-template-columns:repeat(2,1fr)}}
+
+/* product colours */
+#ngo,.hx-trace[data-s="0"]{--acc:#0F7B5F;--tint:#E9F5F0}
+#property,.hx-trace[data-s="1"]{--acc:#96590A;--tint:#FBF2E2}
+#trading,.hx-trace[data-s="2"]{--acc:#2456D6;--tint:#ECF1FD}
+#ngo,#property,#trading{background:var(--tint)}
+#ngo h2,#property h2,#trading h2,#ngo .hx-link,#property .hx-link,#trading .hx-link{color:var(--acc);border-color:var(--acc)}
+/* hero: same book, product colour and an entry that travels down the steps */
+.hx-trace[data-s]{border-left-color:var(--acc)}
+.hx-trace .hx-tabs button.on{background:var(--acc)}
+.hx-trace .hx-steps{border-left-color:var(--acc)}
+.hx-trace .hx-steps button:before{border-color:var(--acc)}
+.hx-trace .hx-steps button{animation:hx-go 7.5s infinite}
+.hx-trace .hx-steps button:before{animation:hx-dot 7.5s infinite}
+.hx-trace .hx-steps button:nth-child(2),.hx-trace .hx-steps button:nth-child(2):before{animation-delay:1.5s}
+.hx-trace .hx-steps button:nth-child(3),.hx-trace .hx-steps button:nth-child(3):before{animation-delay:3s}
+.hx-trace .hx-steps button:nth-child(4),.hx-trace .hx-steps button:nth-child(4):before{animation-delay:4.5s}
+.hx-trace .hx-steps button:nth-child(5),.hx-trace .hx-steps button:nth-child(5):before{animation-delay:6s}
+@keyframes hx-go{0%,18%{background:var(--tint);transform:translateX(6px)}24%,100%{background:transparent;transform:none}}
+@keyframes hx-dot{0%,18%{background:var(--acc);transform:scale(1.3)}24%,100%{background:#fff;transform:none}}
+.hx-book:hover .hx-steps button,.hx-book:hover .hx-steps button:before,.hx-book:focus-within .hx-steps button,.hx-book:focus-within .hx-steps button:before{animation-play-state:paused}
+.hx .hx-trace .hx-trace-h{flex-wrap:wrap}
+/* sector examples */
+.dm{background:#fff;border-radius:10px;padding:14px 16px;margin:4px 0 16px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.hx .dm p{margin:0;display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.dm-bar{height:12px;border-radius:9px;background:#E6E5EE;overflow:hidden}
+.dm-bar i{display:block;height:100%;background:var(--acc);transform-origin:left;animation:dm-grow 5s infinite}
+.hx .dm p.dm-no{background:#FDECEA;color:#A8231A;border-radius:6px;padding:8px 10px;font-weight:600;animation:dm-pop 5s infinite}
+@keyframes dm-grow{from{transform:scaleX(0)}40%,100%{transform:none}}
+@keyframes dm-pop{0%,40%{opacity:0;transform:translateY(6px)}50%,100%{opacity:1;transform:none}}
+@property --net{syntax:"<integer>";initial-value:409;inherits:false}
+.dm-count{font-size:22px;color:var(--acc);counter-reset:n var(--net);animation:dm-num 5s ease-out infinite}
+.dm-count:after{content:"Rs " counter(n) ",000"}
+@keyframes dm-num{from{--net:0}45%,100%{--net:409}}
+/* countries and price switch */
+.ctry-item{border-top:4px solid transparent;transition:background .2s,border-color .2s;animation:ct 8s infinite}
+.ctry-item:nth-child(2){animation-delay:2s}.ctry-item:nth-child(3){animation-delay:4s}.ctry-item:nth-child(4){animation-delay:6s}
+@keyframes ct{0%,22%{border-top-color:var(--gold);background:#fff}28%,100%{border-top-color:transparent;background:transparent}}
+#pricing .cur-usd{display:none}
+#pricing:has(.pick-usd:checked) .cur-usd{display:inline;animation:dm-in .35s}
+#pricing:has(.pick-usd:checked) .cur-pkr{display:none}
+@keyframes dm-in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hx-trace .hx-steps button,.hx-trace .hx-steps button:before,.dm-bar i,.hx .dm p.dm-no,.dm-count,.ctry-item{animation:none}}

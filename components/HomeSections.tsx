@@ -6,6 +6,21 @@ import { fmtDate, type Post } from "@/lib/posts"
 
 const rs = (n: number) => "Rs " + n.toLocaleString("en-PK")
 
+// A small looping example of the control each product gives. Pure CSS; the figures are examples.
+function SectorDemo({ id }: { id: string }) {
+  if (id === "property") return (
+    <div className="dm"><p><span>Rent received less expenses (example)</span></p><p><span>Net to owner</span><b className="dm-count" role="img" aria-label="Rs 409,000" /></p></div>
+  )
+  const ngo = id === "ngo"
+  return (
+    <div className="dm">
+      <p><span>{ngo ? "Budget used (example)" : "Sale of 130 units, 112 on hand (example)"}</span></p>
+      <div className="dm-bar"><i style={{ width: ngo ? "94%" : "100%" }} /></div>
+      <p className="dm-no">{ngo ? "Bill of Rs 80,000 refused. Rs 62,000 left." : "Sale refused. Only 112 units available."}</p>
+    </div>
+  )
+}
+
 // One business type: words on one side, a picture or example on the other.
 export function SectorBlock({ id, title, intro, bullets, href, cta, flip, children }: {
   id: string; title: string; intro: string; bullets: string[]; href: string; cta: string; flip?: boolean; children: ReactNode
@@ -16,6 +31,7 @@ export function SectorBlock({ id, title, intro, bullets, href, cta, flip, childr
         <h2>{title}</h2>
         <p>{intro}</p>
         <ul className="hx-list">{bullets.map((b) => <li key={b}><span>{b}</span></li>)}</ul>
+        <SectorDemo id={id} />
         <Link className="hx-link" href={href}>{cta}</Link>
       </div>
       <div className="hx-fig">{children}</div>

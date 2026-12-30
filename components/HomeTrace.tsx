@@ -180,7 +180,7 @@ export default function HomeTrace() {
   const page = (idx: number) => (idx % 2 === 0 ? stepsPage(idx / 2, idx) : docPage((idx - 1) / 2, idx))
 
   return (
-    <div className="hx-trace">
+    <div className="hx-trace" data-s={sector}>
       <div className="hx-trace-h">
         <div className="t">Follow one entry through the books</div>
         <div className="hx-tabs" role="group" aria-label="Business type">
